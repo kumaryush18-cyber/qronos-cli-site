@@ -20,11 +20,11 @@ const browser = await chromium.launch();
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 
   const opts = await page.evaluate(() => {
-    const glow = document.querySelector(".glow-drift");
+    const marquee = document.querySelector(".marquee-track");
     const shimmer = document.querySelector(".shimmer");
     return {
       jsMotion: document.documentElement.classList.contains("js-motion"),
-      glowAnimation: glow ? getComputedStyle(glow).animationName : "missing",
+      marqueeAnimation: marquee ? getComputedStyle(marquee).animationName : "missing",
       shimmerAnimation: shimmer ? getComputedStyle(shimmer).animationName : "missing",
       total: document.querySelectorAll("[data-reveal]").length,
       // Class, not opacity: a block that has just started fading is on its way in.
@@ -40,7 +40,7 @@ const browser = await chromium.launch();
   });
 
   if (!opts.jsMotion) problems.push("home: js-motion class missing, so no reveal would ever run");
-  if (opts.glowAnimation !== "qronos-drift") problems.push(`home: glow animation is ${opts.glowAnimation}`);
+  if (opts.marqueeAnimation !== "qronos-marquee") problems.push(`home: marquee animation is ${opts.marqueeAnimation}`);
   if (opts.shimmerAnimation !== "qronos-shimmer") problems.push(`home: wordmark animation is ${opts.shimmerAnimation}`);
   if (opts.total === 0) problems.push("home: no [data-reveal] elements found");
   // A tall block needs more than a sliver on screen before the observer fires,
@@ -72,24 +72,27 @@ const browser = await chromium.launch();
   });
   if (!moved) problems.push("home: reveal has no transition on opacity and translate");
 
-  // Proof that something visibly moves: sample the drifting glow's transform
-  // twice. A screenshot cannot be used here — Playwright waits for animations to
-  // finish before it captures, and an infinite loop never finishes.
+  // Proof that something visibly moves: sample the marquee strip twice. A
+  // screenshot cannot be used here — Playwright waits for animations to finish
+  // before it captures, and an infinite loop never finishes.
   await page.evaluate(() => window.scrollTo({ top: 0 }));
+  const rings = await page.evaluate(() => document.querySelectorAll(".hero-orbit").length);
+  if (rings < 2) problems.push(`home: only ${rings} orbit ring(s), the hero should read as concentric`);
+
+  // The travelling border light is the one element whose position is readable as
+  // a number, so it is the honest proof that pixels move. The marquee strip is
+  // checked separately, by its animation name, because its transform is paused
+  // while it is off screen.
   const sample = () =>
-    page.evaluate(() => getComputedStyle(document.querySelector(".glow-drift")).transform);
+    page.evaluate(() => {
+      const light = document.querySelector(".star-light");
+      return light ? getComputedStyle(light).offsetDistance : "missing";
+    });
   const before = await sample();
   await page.waitForTimeout(1400);
   const after = await sample();
-  if (before === after) problems.push("home: the glow transform did not change in 1.4 s, so nothing visibly moves");
-
-  // The turning disc is the loudest motion on the page, so it gets its own check.
-  const disc = await page.evaluate(() => {
-    const element = document.querySelector(".aurora-disc");
-    return element ? getComputedStyle(element).rotate : "missing";
-  });
-  if (disc === "missing") problems.push("home: the aurora disc is not on the page");
-  if (disc === "none") problems.push("home: the aurora disc is not turning");
+  if (before === "missing") problems.push("home: the travelling border light is not on the page");
+  else if (before === after) problems.push(`home: the border light did not move in 1.4 s (${before}), so nothing visibly moves`);
 
   // The light that walks the terminal border only exists after a measurement.
   const star = await page.evaluate(() => {
@@ -104,8 +107,16 @@ const browser = await chromium.launch();
     document.documentElement.dataset.motion = "off";
   });
   await page.waitForTimeout(120);
-  const stopped = await page.evaluate(() => getComputedStyle(document.querySelector(".glow-drift")).animationName);
-  if (stopped !== "none") problems.push(`motion switch: glow still animates (${stopped})`);
+  const stopped = await page.evaluate(() => {
+    const marquee = document.querySelector(".marquee-track");
+    const light = document.querySelector(".star-light");
+    return {
+      marquee: marquee ? getComputedStyle(marquee).animationName : "none",
+      light: light ? getComputedStyle(light).animationName : "none",
+    };
+  });
+  if (stopped.marquee !== "none") problems.push(`motion switch: the marquee still animates (${stopped.marquee})`);
+  if (stopped.light !== "none") problems.push(`motion switch: the border light still animates (${stopped.light})`);
   await page.evaluate(() => {
     delete document.documentElement.dataset.motion;
   });
@@ -120,21 +131,21 @@ const browser = await chromium.launch();
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 
   const opts = await page.evaluate(() => {
-    const glow = document.querySelector(".glow-drift");
+    const marquee = document.querySelector(".marquee-track");
     const shimmer = document.querySelector(".shimmer");
     const hidden = [...document.querySelectorAll("[data-reveal]")].filter(
       (element) => Number(getComputedStyle(element).opacity) < 0.99,
     ).length;
     return {
       jsMotion: document.documentElement.classList.contains("js-motion"),
-      glowAnimation: glow ? getComputedStyle(glow).animationName : "none",
+      marqueeAnimation: marquee ? getComputedStyle(marquee).animationName : "none",
       shimmerAnimation: shimmer ? getComputedStyle(shimmer).animationName : "none",
       hidden,
     };
   });
 
   if (opts.jsMotion) problems.push("reduced motion: js-motion was still added, so blocks could start hidden");
-  if (opts.glowAnimation !== "none") problems.push(`reduced motion: glow still animates (${opts.glowAnimation})`);
+  if (opts.marqueeAnimation !== "none") problems.push(`reduced motion: the marquee still animates (${opts.marqueeAnimation})`);
   if (opts.shimmerAnimation !== "none") problems.push(`reduced motion: shimmer still animates (${opts.shimmerAnimation})`);
   if (opts.hidden > 0) problems.push(`reduced motion: ${opts.hidden} blocks are less than fully visible`);
 
