@@ -25,6 +25,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Tabs } from "@/components/ui/Tabs";
 import {
   CLOSING,
+  MARQUEE,
   COMPARISON,
   FAQ,
   FEATURES,
@@ -32,6 +33,8 @@ import {
   HERO_TERMINAL,
   PROOF,
   QUICKSTART,
+  STATS,
+  WHATS_NEW,
   WORKFLOWS,
 } from "@/lib/copy";
 import { SITE } from "@/lib/site";
@@ -59,57 +62,64 @@ function Headline({ headline, className }: { headline: Headline; className?: str
 export function Home() {
   return (
     <>
-      {/* --- Hero ---------------------------------------------------------- */}
-      <Shell>
-        <div className="relative grid items-start gap-12 pt-14 pb-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-[66px] lg:pt-20">
-          {/* Soft orange light behind the hero. Decoration only: it is aria-hidden,
-              it never carries meaning, and it stops under reduced motion. The
-              wrapper clips it: a 520px glow on a 390px screen made the whole page
-              scroll sideways by 46px until it did. */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="glow-drift -top-[120px] left-[-90px] h-[520px] w-[520px] rounded-full opacity-70" />
-            {/* The turning disc of light, the same idea as the Qronos AI landing
-                page. It sits behind the headline and turns once every 20 s. */}
-            <div className="aurora-disc -top-[180px] left-[-160px]" />
-            <div className="aurora-disc -bottom-[220px] right-[-140px] hidden opacity-20 lg:block" style={{ animationDirection: "reverse" }} />
-          </div>
-          {/* The hero rises but never fades: an opacity-0 headline moves the
-              largest-contentful-paint time to the end of its animation. */}
-          <div className="hero-rise relative flex flex-col items-start gap-6">
-            <Eyebrow dot>{HERO.eyebrow}</Eyebrow>
-            <h1 className="display">
-              {HERO.headline.before}
-              <em>{HERO.headline.accent}</em>
-              {HERO.headline.after}
-            </h1>
-            <p className="lead">{HERO.sub}</p>
-
-            <div className="flex w-full max-w-[420px] flex-col gap-2">
-              <div className="flex items-center gap-2 rounded-[9px] border border-line bg-card px-3 py-2">
-                <span aria-hidden className="font-mono text-[12px] text-orange">
-                  $
-                </span>
-                <code className="font-mono text-[12.5px] text-ink">{SITE.install}</code>
-                <CopyButton text={SITE.install} className="ml-auto border-transparent px-2 py-1" live={false} />
-              </div>
-              <p className="font-mono text-[11px] text-muted">{HERO.installNote}</p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Button href="/docs">Read the docs →</Button>
-              <Button href={SITE.repo} variant="ghost" external>
-                Star on GitHub
-              </Button>
-            </div>
-          </div>
-
-          {/* No entrance animation on the terminal box: a translate on a block
-              this large is counted as a layout shift, and it has its own typing. */}
-          <StarBorder className="w-full" duration={9} width={190}>
-            <TerminalMock lines={HERO_TERMINAL} className="w-full" animate />
-          </StarBorder>
+      {/* --- Hero: the Qronos AI page's centred field, same measures --------- */}
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* No orange circle here any more: the orbits carry the field, and a warm
+              blob behind a centred headline only fought the text. */}
+          <div className="hero-orbit hero-orbit--one hidden lg:block" />
+          <div className="hero-orbit hero-orbit--two hidden lg:block" />
+          <div className="hero-orbit hero-orbit--three hidden xl:block" />
         </div>
-      </Shell>
+
+        <div className="measure hero-center">
+          <div className="hero-pill">
+            <span className="spark-dot" aria-hidden />
+            <span>MIT licensed · Node 22.19+ · v{SITE.version}</span>
+          </div>
+
+          <h1 className="display-xxl mt-7 max-w-4xl text-ink">
+            <span className="block">A terminal that thinks </span>
+            <span className="block gradient-text">in workflows.</span>
+          </h1>
+
+          <p className="eyebrow-mono mt-4">Reads files · runs your shell · edits in place</p>
+
+          <p className="mt-6 max-w-2xl text-[14.5px] leading-relaxed text-muted sm:text-[15.5px]">
+            {HERO.sub}
+          </p>
+
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
+            <a className="pill-solid" href="/docs">
+              Read the docs <span aria-hidden>→</span>
+            </a>
+            <a className="pill-ghost" href={SITE.repo} target="_blank" rel="noreferrer">
+              Star on GitHub
+            </a>
+          </div>
+
+          <div className="mt-8 flex w-full max-w-[430px] items-center gap-2 rounded-full border border-line bg-card px-4 py-2">
+            <span aria-hidden className="font-mono text-[12px] text-orange">$</span>
+            <code className="font-mono text-[12.5px] text-ink">{SITE.install}</code>
+            <CopyButton text={SITE.install} className="ml-auto border-transparent px-2 py-1" live={false} />
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-muted">{HERO.installNote}</p>
+        </div>
+
+        {/* The AI page closes its hero with a marquee; here it carries the facts. */}
+        <div className="measure">
+          <div className="marquee pb-14">
+            <div className="marquee-track">
+              {[...MARQUEE, ...MARQUEE].map((item, index) => (
+                <span key={`${item}-${index}`} className="marquee-chip">
+                  <span className="spark-dot" aria-hidden />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* --- Proof strip --------------------------------------------------- */}
       <Shell>
@@ -131,28 +141,82 @@ export function Home() {
         </ul>
       </Shell>
 
-      {/* --- Features ------------------------------------------------------ */}
-      <Section id="features" labelledBy="features-heading">
-        <Reveal className="flex flex-col gap-4">
-          <Eyebrow>What it does</Eyebrow>
-          <h2 id="features-heading" className="heading">
-            Six things you can watch it <em className="serif-accent">do</em>.
-          </h2>
-        </Reveal>
+      {/* --- Numbers ------------------------------------------------------- */}
+      <Shell>
+        <div className="grid gap-8 border-y border-line py-10 sm:grid-cols-3 sm:gap-6">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="flex flex-col gap-2">
+              <span className="stat-figure text-ink">{stat.figure}</span>
+              <span className="text-[12.5px] leading-relaxed text-muted">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </Shell>
 
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* --- What's new ---------------------------------------------------- */}
+      <Shell>
+        <StarBorder className="mt-4" duration={11} width={140} radius={22}>
+          <section aria-labelledby="whats-new" className="panel flex flex-col gap-6 p-6 lg:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="whats-new" className="text-[15px] font-bold tracking-tight text-ink">
+              What is new in <em className="serif-accent not-italic">this</em> release
+            </h2>
+            <span className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">v{SITE.version}</span>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHATS_NEW.map((item) => (
+              <div key={item.label} className="flex flex-col gap-1.5">
+                <span className="font-mono text-[11px] tracking-[0.16em] text-orange uppercase">{item.label}</span>
+                <p className="text-[12.5px] leading-relaxed text-muted">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          </section>
+        </StarBorder>
+      </Shell>
+
+      {/* --- Features: eyebrow, display heading, then a wide product shot ---- */}
+      <section id="features" aria-labelledby="features-heading" className="section-pad">
+        <div className="measure">
+          <div className="max-w-3xl">
+            <p className="eyebrow-mono">Stateful execution.</p>
+            <h2 id="features-heading" className="display-xl mt-4 text-ink">
+              Six things you can watch it <em className="serif-accent">do</em>.
+            </h2>
+            <p className="mt-5 max-w-2xl text-[14.5px] leading-relaxed text-muted">
+              One binary, one config file, and a live panel that says what every agent is doing.
+            </p>
+          </div>
+
+          <div className="mt-12">
+            <StarBorder className="w-full" duration={9} width={160}>
+              <TerminalMock lines={HERO_TERMINAL} className="w-full" />
+            </StarBorder>
+          </div>
+
+          <div className="badge-card mt-6">
+            <span>Works offline · your key stays in your environment</span>
+            <span className="font-mono text-[11px] text-orange">MIT · no account required</span>
+          </div>
+        </div>
+
+        <div className="measure mt-12 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature, index) => (
             <Reveal key={feature.id} index={index % 3} className="h-full">
-              <FeatureCard
-                step={feature.id}
-                title={feature.title}
-                body={feature.body}
-                icon={FEATURE_ICONS[index] ?? Workflow}
-              />
+              {/* The travelling light the AI page puts on its cards: one slow lap each,
+                  staggered so six of them never light up together. */}
+              <StarBorder className="h-full" duration={10 + index} width={120} radius={18}>
+                <FeatureCard
+                  step={feature.id}
+                  title={feature.title}
+                  body={feature.body}
+                  icon={FEATURE_ICONS[index] ?? Workflow}
+                />
+              </StarBorder>
             </Reveal>
           ))}
         </div>
-      </Section>
+      </section>
 
       {/* --- Workflows ----------------------------------------------------- */}
       <Section id="workflows" labelledBy="workflows-heading" className="border-t border-line">
@@ -173,7 +237,9 @@ export function Home() {
           </Reveal>
 
           <Reveal index={1}>
-            <WorkflowPanelMock className="self-start" />
+            <StarBorder className="self-start" duration={12} width={140} radius={22}>
+              <WorkflowPanelMock />
+            </StarBorder>
           </Reveal>
         </div>
       </Section>

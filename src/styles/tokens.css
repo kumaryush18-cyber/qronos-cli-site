@@ -33,10 +33,22 @@
   --dur-hover: 160ms;
   --dur-panel: 240ms;
 
-  /* Shape */
-  --radius-card: 14px;
-  --radius-panel: 18px;
-  --radius-button: 9px;
+  /* Shape — matched to the Qronos AI landing page, which is the family this
+     site belongs to: generous radii, soft panels, hairline borders. */
+  --radius-card: 18px;
+  --radius-panel: 22px;
+  --radius-button: 11px;
+
+  /* Family accents, borrowed from the Qronos AI surface: a violet orbit line and
+     a cyan status spark. Used only as 1px lines and a 6px dot, never as a fill,
+     so the orange stays the only colour that carries meaning. */
+  --orbit-line: rgba(184, 154, 255, 0.14);
+  --orbit-line-soft: rgba(121, 232, 239, 0.11);
+  --spark: #79e8ef;
+
+  /* A panel is a surface with a top highlight, the way the AI dashboard draws
+     cards: one barely-there gradient instead of a heavy border. */
+  --panel-top: rgba(255, 255, 255, 0.045);
 }
 
 /*
@@ -55,6 +67,7 @@
   --color-orange-pale: var(--orange-pale);
   --color-orange-soft: var(--orange-soft);
   --color-orange-line: var(--orange-line);
+  --color-spark: var(--spark);
   --color-ok: var(--ok);
   --color-fail: var(--fail);
   --color-stop: var(--stop);

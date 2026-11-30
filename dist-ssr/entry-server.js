@@ -53,6 +53,30 @@ function Badge({ children, className, tone = "neutral" }) {
 }
 const RELEASES = [
   {
+    version: "1.0.35",
+    date: "2026-11-30",
+    summary: "The free models come through one gateway, and an ad is asked for once per message.",
+    notes: [
+      "The free models now reach you through the Qronos gateway: the model host is never named in the client or on the wire.",
+      "A sponsored slot is fetched when you send a message, never on a timer, so an idle terminal asks for nothing.",
+      "The whole conversation goes to the ad engine, so the slot matches what you are actually asking.",
+      "A device id lets the gateway keep one session per machine, which stops a shared key looking like one account in two places.",
+      "A drawn ad is counted on our side first, and only when it was really drawn."
+    ]
+  },
+  {
+    version: "1.0.32",
+    date: "2026-11-26",
+    summary: "The free models answer again, and an old install updates itself.",
+    notes: [
+      "The free models are requested with the version the network accepts, so a refused client no longer looks like a dead model.",
+      "When a network refuses the client, the chat says which command updates it instead of staying quiet.",
+      "A sponsored slot is asked for only in an interactive terminal, with the placement registered for us.",
+      "A sponsor request now carries the real conversation and the real machine, and a hashed email that can be switched off.",
+      "An install older than the release updates itself before it runs."
+    ]
+  },
+  {
     version: "1.0.27",
     date: "2026-11-23",
     summary: "A shell call now says what it is doing.",
@@ -3940,25 +3964,46 @@ function Button({
   return /* @__PURE__ */ jsx(Link, { href, className: classes, children });
 }
 const HERO = {
-  eyebrow: "MIT LICENSED · v1.0.27 · NODE 22.19+",
-  headline: { before: "A terminal that thinks in ", accent: "workflows", after: "." },
   sub: "Reads your files, runs your shell, edits in place. When the job is big, one word — ultracode — turns it into a workflow with subagents, a live panel and a bill you can read.",
   installNote: "or npm install -g qronos-cli, then run qronos"
 };
 const HERO_TERMINAL = [
   { kind: "step", text: "Run the test suite", seconds: 2, status: "ok" },
   { kind: "command", text: "npm test -- --watch=false" },
-  { kind: "output", text: "Test Files  148 passed (148)" },
-  { kind: "output", text: "     Tests  2469 passed (2469)" },
+  { kind: "output", text: "Test Files  171 passed (171)" },
+  { kind: "output", text: "     Tests  2862 passed (2862)" },
   { kind: "output", text: "" },
   { kind: "summary", text: "Churned for 2m 30s · 14.2k tokens" },
   { kind: "prompt", text: "" }
 ];
 const PROOF = [
-  { icon: "tick", text: "2 469 tests, 3 operating systems" },
+  { icon: "tick", text: "2 858 tests, 3 operating systems" },
   { icon: "tick", text: "MIT licence, no account required for BYOK" },
   { icon: "clock", text: "10-minute workflow cap, reported, never silent" },
   { icon: "key", text: "Sign in, or bring your own key" }
+];
+const MARQUEE = [
+  "read · write · shell · grep",
+  "hashline edit",
+  "LSP on write",
+  "agent hub",
+  "memory across sessions",
+  "compaction",
+  "/export",
+  "workflows",
+  "187 working verbs",
+  "MIT"
+];
+const STATS = [
+  { figure: "2 862", label: "tests, across three operating systems, on every push" },
+  { figure: "10 min", label: "is the wall clock of one workflow run — reported, never silent" },
+  { figure: "187", label: "verbs for the working line, so a long run says what it is doing" }
+];
+const WHATS_NEW = [
+  { label: "Workflows", text: "Pause, resume and restart a run; a replayed agent costs no tokens." },
+  { label: "Step names", text: "Every tool call says what it is doing, in the words of the model — switches off with one flag." },
+  { label: "Memory", text: "What a session learns is written down, then injected into the next one." },
+  { label: "Export", text: "/export writes plain text to a file or the clipboard, never over an older file." }
 ];
 const FEATURES = [
   {
@@ -4353,6 +4398,7 @@ const SITE = {
   wordmark: { lead: "Qronos", trailing: "CLI" },
   url: "https://cli.qronos.me",
   repo: "https://github.com/kumaryush18-cyber/qronos-cli",
+  version: "1.0.35",
   install: "npx qronos-cli",
   description: "An AI coding agent in your terminal. Real tools, real edits, a 10-minute workflow engine, memory that survives the session. Free to start, MIT licensed."
 };
@@ -4736,7 +4782,8 @@ function StarBorder({
   children,
   className,
   duration = 7,
-  width = 170
+  width = 170,
+  radius = 11
 }) {
   const ref = useRef(null);
   const [path, setPath] = useState("");
@@ -4759,15 +4806,16 @@ function StarBorder({
     "div",
     {
       ref,
-      className: cn("relative rounded-[11px] p-px", className),
+      className: cn("relative isolate overflow-hidden p-px", className),
       style: {
         "--star-path": path,
         "--star-duration": duration,
-        "--star-width": `${width}px`
+        "--star-width": `${width}px`,
+        borderRadius: `${radius}px`
       },
       children: [
         path ? /* @__PURE__ */ jsx("span", { "aria-hidden": "true", className: "star-light" }) : null,
-        children
+        /* @__PURE__ */ jsx("div", { className: "star-inner relative z-[1] h-full", style: { borderRadius: `${Math.max(0, radius - 1)}px` }, children })
       ]
     }
   );
@@ -5020,35 +5068,45 @@ function Headline({ headline, className }) {
 }
 function Home() {
   return /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsx(Shell, { children: /* @__PURE__ */ jsxs("div", { className: "relative grid items-start gap-12 pt-14 pb-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-[66px] lg:pt-20", children: [
+    /* @__PURE__ */ jsxs("section", { className: "relative overflow-hidden", children: [
       /* @__PURE__ */ jsxs("div", { "aria-hidden": true, className: "pointer-events-none absolute inset-0 overflow-hidden", children: [
-        /* @__PURE__ */ jsx("div", { className: "glow-drift -top-[120px] left-[-90px] h-[520px] w-[520px] rounded-full opacity-70" }),
-        /* @__PURE__ */ jsx("div", { className: "aurora-disc -top-[180px] left-[-160px]" }),
-        /* @__PURE__ */ jsx("div", { className: "aurora-disc -bottom-[220px] right-[-140px] hidden opacity-20 lg:block", style: { animationDirection: "reverse" } })
+        /* @__PURE__ */ jsx("div", { className: "hero-orbit hero-orbit--one hidden lg:block" }),
+        /* @__PURE__ */ jsx("div", { className: "hero-orbit hero-orbit--two hidden lg:block" }),
+        /* @__PURE__ */ jsx("div", { className: "hero-orbit hero-orbit--three hidden xl:block" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "hero-rise relative flex flex-col items-start gap-6", children: [
-        /* @__PURE__ */ jsx(Eyebrow, { dot: true, children: HERO.eyebrow }),
-        /* @__PURE__ */ jsxs("h1", { className: "display", children: [
-          HERO.headline.before,
-          /* @__PURE__ */ jsx("em", { children: HERO.headline.accent }),
-          HERO.headline.after
+      /* @__PURE__ */ jsxs("div", { className: "measure hero-center", children: [
+        /* @__PURE__ */ jsxs("div", { className: "hero-pill", children: [
+          /* @__PURE__ */ jsx("span", { className: "spark-dot", "aria-hidden": true }),
+          /* @__PURE__ */ jsxs("span", { children: [
+            "MIT licensed · Node 22.19+ · v",
+            SITE.version
+          ] })
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "lead", children: HERO.sub }),
-        /* @__PURE__ */ jsxs("div", { className: "flex w-full max-w-[420px] flex-col gap-2", children: [
-          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 rounded-[9px] border border-line bg-card px-3 py-2", children: [
-            /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "font-mono text-[12px] text-orange", children: "$" }),
-            /* @__PURE__ */ jsx("code", { className: "font-mono text-[12.5px] text-ink", children: SITE.install }),
-            /* @__PURE__ */ jsx(CopyButton, { text: SITE.install, className: "ml-auto border-transparent px-2 py-1", live: false })
+        /* @__PURE__ */ jsxs("h1", { className: "display-xxl mt-7 max-w-4xl text-ink", children: [
+          /* @__PURE__ */ jsx("span", { className: "block", children: "A terminal that thinks " }),
+          /* @__PURE__ */ jsx("span", { className: "block gradient-text", children: "in workflows." })
+        ] }),
+        /* @__PURE__ */ jsx("p", { className: "eyebrow-mono mt-4", children: "Reads files · runs your shell · edits in place" }),
+        /* @__PURE__ */ jsx("p", { className: "mt-6 max-w-2xl text-[14.5px] leading-relaxed text-muted sm:text-[15.5px]", children: HERO.sub }),
+        /* @__PURE__ */ jsxs("div", { className: "mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row", children: [
+          /* @__PURE__ */ jsxs("a", { className: "pill-solid", href: "/docs", children: [
+            "Read the docs ",
+            /* @__PURE__ */ jsx("span", { "aria-hidden": true, children: "→" })
           ] }),
-          /* @__PURE__ */ jsx("p", { className: "font-mono text-[11px] text-muted", children: HERO.installNote })
+          /* @__PURE__ */ jsx("a", { className: "pill-ghost", href: SITE.repo, target: "_blank", rel: "noreferrer", children: "Star on GitHub" })
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [
-          /* @__PURE__ */ jsx(Button, { href: "/docs", children: "Read the docs →" }),
-          /* @__PURE__ */ jsx(Button, { href: SITE.repo, variant: "ghost", external: true, children: "Star on GitHub" })
-        ] })
+        /* @__PURE__ */ jsxs("div", { className: "mt-8 flex w-full max-w-[430px] items-center gap-2 rounded-full border border-line bg-card px-4 py-2", children: [
+          /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "font-mono text-[12px] text-orange", children: "$" }),
+          /* @__PURE__ */ jsx("code", { className: "font-mono text-[12.5px] text-ink", children: SITE.install }),
+          /* @__PURE__ */ jsx(CopyButton, { text: SITE.install, className: "ml-auto border-transparent px-2 py-1", live: false })
+        ] }),
+        /* @__PURE__ */ jsx("p", { className: "mt-2 font-mono text-[11px] text-muted", children: HERO.installNote })
       ] }),
-      /* @__PURE__ */ jsx(StarBorder, { className: "w-full", duration: 9, width: 190, children: /* @__PURE__ */ jsx(TerminalMock, { lines: HERO_TERMINAL, className: "w-full", animate: true }) })
-    ] }) }),
+      /* @__PURE__ */ jsx("div", { className: "measure", children: /* @__PURE__ */ jsx("div", { className: "marquee pb-14", children: /* @__PURE__ */ jsx("div", { className: "marquee-track", children: [...MARQUEE, ...MARQUEE].map((item, index) => /* @__PURE__ */ jsxs("span", { className: "marquee-chip", children: [
+        /* @__PURE__ */ jsx("span", { className: "spark-dot", "aria-hidden": true }),
+        item
+      ] }, `${item}-${index}`)) }) }) })
+    ] }),
     /* @__PURE__ */ jsx(Shell, { children: /* @__PURE__ */ jsx("ul", { className: "grid gap-3 border-y border-line py-6 sm:grid-cols-2 lg:grid-cols-4", children: PROOF.map((item, index) => {
       const Icon = PROOF_ICONS[item.icon];
       return /* @__PURE__ */ jsxs(
@@ -5065,16 +5123,45 @@ function Home() {
         item.text
       );
     }) }) }),
-    /* @__PURE__ */ jsxs(Section, { id: "features", labelledBy: "features-heading", children: [
-      /* @__PURE__ */ jsxs(Reveal, { className: "flex flex-col gap-4", children: [
-        /* @__PURE__ */ jsx(Eyebrow, { children: "What it does" }),
-        /* @__PURE__ */ jsxs("h2", { id: "features-heading", className: "heading", children: [
-          "Six things you can watch it ",
-          /* @__PURE__ */ jsx("em", { className: "serif-accent", children: "do" }),
-          "."
+    /* @__PURE__ */ jsx(Shell, { children: /* @__PURE__ */ jsx("div", { className: "grid gap-8 border-y border-line py-10 sm:grid-cols-3 sm:gap-6", children: STATS.map((stat) => /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-2", children: [
+      /* @__PURE__ */ jsx("span", { className: "stat-figure text-ink", children: stat.figure }),
+      /* @__PURE__ */ jsx("span", { className: "text-[12.5px] leading-relaxed text-muted", children: stat.label })
+    ] }, stat.label)) }) }),
+    /* @__PURE__ */ jsx(Shell, { children: /* @__PURE__ */ jsx(StarBorder, { className: "mt-4", duration: 11, width: 140, radius: 22, children: /* @__PURE__ */ jsxs("section", { "aria-labelledby": "whats-new", className: "panel flex flex-col gap-6 p-6 lg:p-8", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-baseline justify-between gap-3", children: [
+        /* @__PURE__ */ jsxs("h2", { id: "whats-new", className: "text-[15px] font-bold tracking-tight text-ink", children: [
+          "What is new in ",
+          /* @__PURE__ */ jsx("em", { className: "serif-accent not-italic", children: "this" }),
+          " release"
+        ] }),
+        /* @__PURE__ */ jsxs("span", { className: "font-mono text-[11px] tracking-[0.14em] text-muted uppercase", children: [
+          "v",
+          SITE.version
         ] })
       ] }),
-      /* @__PURE__ */ jsx("div", { className: "mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3", children: FEATURES.map((feature, index) => /* @__PURE__ */ jsx(Reveal, { index: index % 3, className: "h-full", children: /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsx("div", { className: "grid gap-5 sm:grid-cols-2 lg:grid-cols-4", children: WHATS_NEW.map((item) => /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1.5", children: [
+        /* @__PURE__ */ jsx("span", { className: "font-mono text-[11px] tracking-[0.16em] text-orange uppercase", children: item.label }),
+        /* @__PURE__ */ jsx("p", { className: "text-[12.5px] leading-relaxed text-muted", children: item.text })
+      ] }, item.label)) })
+    ] }) }) }),
+    /* @__PURE__ */ jsxs("section", { id: "features", "aria-labelledby": "features-heading", className: "section-pad", children: [
+      /* @__PURE__ */ jsxs("div", { className: "measure", children: [
+        /* @__PURE__ */ jsxs("div", { className: "max-w-3xl", children: [
+          /* @__PURE__ */ jsx("p", { className: "eyebrow-mono", children: "Stateful execution." }),
+          /* @__PURE__ */ jsxs("h2", { id: "features-heading", className: "display-xl mt-4 text-ink", children: [
+            "Six things you can watch it ",
+            /* @__PURE__ */ jsx("em", { className: "serif-accent", children: "do" }),
+            "."
+          ] }),
+          /* @__PURE__ */ jsx("p", { className: "mt-5 max-w-2xl text-[14.5px] leading-relaxed text-muted", children: "One binary, one config file, and a live panel that says what every agent is doing." })
+        ] }),
+        /* @__PURE__ */ jsx("div", { className: "mt-12", children: /* @__PURE__ */ jsx(StarBorder, { className: "w-full", duration: 9, width: 160, children: /* @__PURE__ */ jsx(TerminalMock, { lines: HERO_TERMINAL, className: "w-full" }) }) }),
+        /* @__PURE__ */ jsxs("div", { className: "badge-card mt-6", children: [
+          /* @__PURE__ */ jsx("span", { children: "Works offline · your key stays in your environment" }),
+          /* @__PURE__ */ jsx("span", { className: "font-mono text-[11px] text-orange", children: "MIT · no account required" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "measure mt-12 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3", children: FEATURES.map((feature, index) => /* @__PURE__ */ jsx(Reveal, { index: index % 3, className: "h-full", children: /* @__PURE__ */ jsx(StarBorder, { className: "h-full", duration: 10 + index, width: 120, radius: 18, children: /* @__PURE__ */ jsx(
         FeatureCard,
         {
           step: feature.id,
@@ -5082,7 +5169,7 @@ function Home() {
           body: feature.body,
           icon: FEATURE_ICONS[index] ?? Workflow
         }
-      ) }, feature.id)) })
+      ) }) }, feature.id)) })
     ] }),
     /* @__PURE__ */ jsx(Section, { id: "workflows", labelledBy: "workflows-heading", className: "border-t border-line", children: /* @__PURE__ */ jsxs("div", { className: "grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-[66px]", children: [
       /* @__PURE__ */ jsxs(Reveal, { className: "flex min-w-0 flex-col gap-5", children: [
@@ -5094,7 +5181,7 @@ function Home() {
           /* @__PURE__ */ jsx("p", { className: "mt-1 text-[13.5px] leading-relaxed text-muted", children: bullet.body })
         ] }, bullet.title)) })
       ] }),
-      /* @__PURE__ */ jsx(Reveal, { index: 1, children: /* @__PURE__ */ jsx(WorkflowPanelMock, { className: "self-start" }) })
+      /* @__PURE__ */ jsx(Reveal, { index: 1, children: /* @__PURE__ */ jsx(StarBorder, { className: "self-start", duration: 12, width: 140, radius: 22, children: /* @__PURE__ */ jsx(WorkflowPanelMock, {}) }) })
     ] }) }),
     /* @__PURE__ */ jsxs(Section, { labelledBy: "compare-heading", className: "border-t border-line", children: [
       /* @__PURE__ */ jsxs(Reveal, { className: "flex flex-col gap-4", children: [

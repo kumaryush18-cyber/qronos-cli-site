@@ -142,16 +142,6 @@
   }
 }
 
-@keyframes qronos-drift {
-  from {
-    transform: translate3d(-5%, -3%, 0) scale(1);
-    opacity: 0.75;
-  }
-  to {
-    transform: translate3d(5%, 4%, 0) scale(1.14);
-    opacity: 1;
-  }
-}
 
 @keyframes qronos-pulse {
   50% {
@@ -159,11 +149,6 @@
   }
 }
 
-@keyframes qronos-spin {
-  to {
-    rotate: 1turn;
-  }
-}
 
 /* The light that walks the border. Design taken from the Qronos AI landing page. */
 @keyframes qronos-star-travel {
@@ -218,67 +203,50 @@
  * asked their system for less of it is not a courtesy, it is a bug. */
 html[data-motion="off"] .shimmer,
 html[data-motion="off"] .cursor,
-html[data-motion="off"] .glow-drift,
 html[data-motion="off"] .run-dot,
 html[data-motion="off"] .hero-rise,
-html[data-motion="off"] .aurora-disc,
 html[data-motion="off"] .star-light {
   animation: none;
 }
 
-html[data-motion="off"] .js-motion [data-reveal],
-html[data-motion="off"] .js-motion [data-reveal].is-in {
-  opacity: 1;
-  translate: 0 0;
-  transition: none;
-}
-
-html[data-motion="off"] .nav-link::after {
-  transition: none;
-}
-
 /*
- * The rotating disc of light behind the hero. A conic gradient, blurred, turning
- * once every 20 s: the same idea as the aurora blob on the Qronos AI landing page,
- * in this site's palette.
- */
-.aurora-disc {
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, #ff8a33, #ffbe80, #ffd9a8, #ff9b4a, #ff8a33);
-  filter: blur(54px);
-  /* Screen, not normal: orange over near-black mixes to brown, while screen only
-     ever adds light, so the disc stays a glow instead of a stain. */
-  mix-blend-mode: screen;
-  opacity: 0.32;
-  animation: qronos-spin 20s linear infinite;
-}
-
-/*
- * The light that walks the border. It sits above the card, not behind it: a blob
- * under an opaque card is invisible, which is what the first version was.
+ * The light that travels a card's border.
+ *
+ * This rule must stand on its own selector. It was once written into the
+ * motion-off list above by mistake, so the light had no base style at all and
+ * simply sat still at one corner of the card — the "white blob on an edge".
+ *
+ * The light is a small square whose centre rides the border path. It is wider
+ * than the 1px ring on purpose: only its middle crosses the ring, so the eye
+ * sees a streak sliding along the edge. The card surface above it
+ * (`.star-inner`) hides the rest.
  */
 .star-light {
   position: absolute;
-  inset: 0;
-  z-index: 2;
+  top: 0;
+  left: 0;
+  z-index: 0;
   pointer-events: none;
-  width: var(--star-width, 170px);
-  aspect-ratio: 1;
+  width: var(--star-width, 120px);
+  height: var(--star-width, 120px);
   offset-path: var(--star-path);
   offset-distance: 0%;
+  offset-rotate: 0deg;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 205, 130, 0.85) 0%,
-    rgba(255, 107, 0, 0.35) 38%,
-    transparent 72%
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 22%,
+    rgba(255, 255, 255, 0.12) 45%,
+    transparent 62%
   );
-  filter: blur(4px);
+  filter: blur(1px);
   animation: qronos-star-travel calc(var(--star-duration, 7) * 1s) linear infinite;
 }
 
+/* The card above the light: opaque, so the light only shows in the 1px ring. */
+.star-inner {
+  background: var(--card);
+}
 .js-motion .hero-rise {
   animation: qronos-rise-soft 720ms var(--ease-out) both;
 }
@@ -287,13 +255,98 @@ html[data-motion="off"] .nav-link::after {
   animation-delay: 90ms;
 }
 
-/* The soft orange light behind the hero. It drifts, it never blinks. */
-.glow-drift {
+/*
+ * Orbit rings: two hairline circles that sit behind the hero, the same device the
+ * Qronos AI landing page uses to make a dark page feel wide. Decoration only —
+ * aria-hidden, a 1px line, no meaning and no motion.
+ */
+.hero-orbit {
   position: absolute;
+  border: 1px solid var(--orbit-line);
+  border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(48% 48% at 50% 50%, var(--orange-glow) 0%, transparent 70%);
-  filter: blur(14px);
-  animation: qronos-drift 13s ease-in-out infinite alternate;
+}
+
+.hero-orbit--one {
+  height: 620px;
+  width: 620px;
+  /* On screen, not off it: the first pass parked the rings outside the viewport
+     and the page looked unchanged. */
+  right: -180px;
+  top: -240px;
+}
+
+.hero-orbit--two {
+  height: 380px;
+  width: 380px;
+  left: -170px;
+  bottom: -200px;
+  border-color: var(--orbit-line-soft);
+}
+
+/* A third, inner ring so the hero reads as concentric, like the AI page. */
+.hero-orbit--three {
+  height: 300px;
+  width: 300px;
+  right: 40px;
+  top: -90px;
+  border-color: var(--orbit-line);
+  opacity: 0.55;
+}
+
+/*
+ * A band: a full-width strip with a hairline top edge and a very soft tint, the
+ * way the AI page separates sections without drawing a box around them.
+ */
+.band {
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel-top), transparent 30%);
+}
+
+/* A big number, for the stats band. Tabular so three of them line up. */
+.stat-figure {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* A small chip: the AI page's badge row, used here for licence, node and version. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--card);
+}
+
+/*
+ * A panel: the card surface of the AI dashboard — a faint top highlight, a
+ * hairline border, no drop shadow (a shadow on near-black is invisible anyway
+ * and only costs paint time).
+ */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background:
+    linear-gradient(180deg, var(--panel-top), transparent 42%),
+    var(--card);
+}
+
+/* The dot in an eyebrow: cyan in the AI page, here the same spark, 6px. */
+.spark-dot {
+  height: 6px;
+  width: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--spark);
+  box-shadow: 0 0 11px var(--spark);
 }
 
 /* A running agent's dot breathes; a finished one does not. */
@@ -399,7 +452,10 @@ html[data-motion="off"] .nav-link::after {
 .display {
   font-size: clamp(48px, 5.2vw, 75px);
   line-height: 0.99;
-  letter-spacing: -0.068em;
+  /* Tighter than stock, but not so tight that the words touch: a reader said the
+     first pass looked cramped at 1440px, and they were right. */
+  letter-spacing: -0.052em;
+  word-spacing: 0.02em;
 }
 
 .heading {
@@ -441,10 +497,8 @@ html[data-motion="off"] .nav-link::after {
 
   .cursor,
   .shimmer,
-  .glow-drift,
   .run-dot,
   .hero-rise,
-  .aurora-disc,
   .star-light {
     animation: none;
   }
@@ -471,4 +525,181 @@ html[data-motion="off"] .nav-link::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
   }
+}
+
+/*
+ * The Qronos AI page, translated.
+ *
+ * Same rhythm, same measures: a centred hero on a near-black field, an eyebrow
+ * in small mono, a two-line display heading whose second line is a vertical
+ * gradient, sections at py-24/32 inside a 1344px measure. The AI page writes
+ * these as utility classes with literal colours; here every colour comes from a
+ * token, so a theme change is still one file.
+ */
+.hero-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(72px, 9vw, 150px) clamp(56px, 7vw, 110px);
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-top);
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.display-xxl {
+  font-size: clamp(2.2rem, 6.6vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.display-xl {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+/* The second line of a heading, the way the AI page fades white to grey. */
+.gradient-text {
+  background-image: linear-gradient(to bottom, var(--ink), var(--muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-pad {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 8vw, 128px);
+  border-top: 1px solid var(--line);
+}
+
+.measure {
+  width: 100%;
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+/* The button the AI page uses for its main call: solid white on near-black. */
+.pill-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+
+.pill-solid:hover {
+  background: var(--orange-pale);
+  transform: translateY(-1px);
+}
+
+.pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-top);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+
+.pill-ghost:hover {
+  border-color: var(--orange-line);
+}
+
+/* A quiet strip of small chips, standing in for the AI page's logo marquee. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+  padding-block: 6px;
+  animation: qronos-marquee 42s linear infinite;
+}
+
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes qronos-marquee {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+
+html[data-motion="off"] .marquee-track {
+  animation: none;
+}
+
+/* What the AI page calls a "powered by" card: a hairline box with a light sweep. */
+.badge-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  padding: 12px 18px;
+  font-size: 12.5px;
+  color: var(--muted);
 }

@@ -34,7 +34,7 @@ export interface QuickStep {
 }
 
 export const HERO = {
-  eyebrow: "MIT LICENSED · v1.0.27 · NODE 22.19+",
+  eyebrow: "MIT LICENSED · v1.0.35 · NODE 22.19+",
   headline: { before: "A terminal that thinks in ", accent: "workflows", after: "." },
   sub: "Reads your files, runs your shell, edits in place. When the job is big, one word — ultracode — turns it into a workflow with subagents, a live panel and a bill you can read.",
   installNote: "or npm install -g qronos-cli, then run qronos",
@@ -46,18 +46,50 @@ export const HERO = {
 export const HERO_TERMINAL: readonly TerminalLine[] = [
   { kind: "step", text: "Run the test suite", seconds: 2, status: "ok" },
   { kind: "command", text: "npm test -- --watch=false" },
-  { kind: "output", text: "Test Files  148 passed (148)" },
-  { kind: "output", text: "     Tests  2469 passed (2469)" },
+  { kind: "output", text: "Test Files  171 passed (171)" },
+  { kind: "output", text: "     Tests  2862 passed (2862)" },
   { kind: "output", text: "" },
   { kind: "summary", text: "Churned for 2m 30s · 14.2k tokens" },
   { kind: "prompt", text: "" },
 ];
 
 export const PROOF: readonly { readonly icon: "tick" | "clock" | "key" | "terminal"; readonly text: string }[] = [
-  { icon: "tick", text: "2 469 tests, 3 operating systems" },
+  { icon: "tick", text: "2 858 tests, 3 operating systems" },
   { icon: "tick", text: "MIT licence, no account required for BYOK" },
   { icon: "clock", text: "10-minute workflow cap, reported, never silent" },
   { icon: "key", text: "Sign in, or bring your own key" },
+];
+
+/** The strip of facts the hero closes with, one chip each. */
+export const MARQUEE: readonly string[] = [
+  "read · write · shell · grep",
+  "hashline edit",
+  "LSP on write",
+  "agent hub",
+  "memory across sessions",
+  "compaction",
+  "/export",
+  "workflows",
+  "187 working verbs",
+  "MIT",
+];
+
+/** Three numbers a reader can check, and what each one means. */
+export const STATS: readonly { readonly figure: string; readonly label: string }[] = [
+  { figure: "2 862", label: "tests, across three operating systems, on every push" },
+  { figure: "10 min", label: "is the wall clock of one workflow run — reported, never silent" },
+  { figure: "187", label: "verbs for the working line, so a long run says what it is doing" },
+];
+
+/**
+ * What changed in the release this page describes. Kept to three lines: a
+ * changelog page exists for the rest, and a hero is not a changelog.
+ */
+export const WHATS_NEW: readonly { readonly label: string; readonly text: string }[] = [
+  { label: "Workflows", text: "Pause, resume and restart a run; a replayed agent costs no tokens." },
+  { label: "Step names", text: "Every tool call says what it is doing, in the words of the model — switches off with one flag." },
+  { label: "Memory", text: "What a session learns is written down, then injected into the next one." },
+  { label: "Export", text: "/export writes plain text to a file or the clipboard, never over an older file." },
 ];
 
 export const FEATURES: readonly Feature[] = [

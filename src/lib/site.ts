@@ -6,7 +6,7 @@ export const SITE = {
   repo: "https://github.com/kumaryush18-cyber/qronos-cli",
   npm: "https://www.npmjs.com/package/qronos-cli",
   aiSite: "https://qronos.me",
-  version: "1.0.27",
+  version: "1.0.35",
   node: "22.19",
   licence: "MIT",
   install: "npx qronos-cli",

@@ -15,6 +15,30 @@ export interface ReleaseEntry {
 
 export const RELEASES: readonly ReleaseEntry[] = [
   {
+    version: "1.0.35",
+    date: "2026-11-30",
+    summary: "The free models come through one gateway, and an ad is asked for once per message.",
+    notes: [
+      "The free models now reach you through the Qronos gateway: the model host is never named in the client or on the wire.",
+      "A sponsored slot is fetched when you send a message, never on a timer, so an idle terminal asks for nothing.",
+      "The whole conversation goes to the ad engine, so the slot matches what you are actually asking.",
+      "A device id lets the gateway keep one session per machine, which stops a shared key looking like one account in two places.",
+      "A drawn ad is counted on our side first, and only when it was really drawn.",
+    ],
+  },
+  {
+    version: "1.0.32",
+    date: "2026-11-26",
+    summary: "The free models answer again, and an old install updates itself.",
+    notes: [
+      "The free models are requested with the version the network accepts, so a refused client no longer looks like a dead model.",
+      "When a network refuses the client, the chat says which command updates it instead of staying quiet.",
+      "A sponsored slot is asked for only in an interactive terminal, with the placement registered for us.",
+      "A sponsor request now carries the real conversation and the real machine, and a hashed email that can be switched off.",
+      "An install older than the release updates itself before it runs.",
+    ],
+  },
+  {
     version: "1.0.27",
     date: "2026-11-23",
     summary: "A shell call now says what it is doing.",

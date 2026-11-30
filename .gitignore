@@ -10,3 +10,8 @@ shots/
 
 # Azure service-principal credential, never committed
 .azure/
+
+# local screenshot/preview scratch, never shipped
+.preview*
+public/preview/
+dist-ssr/preview/

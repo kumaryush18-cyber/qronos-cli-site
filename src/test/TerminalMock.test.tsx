@@ -17,7 +17,7 @@ describe("TerminalMock", () => {
   it("gives the block a text alternative with every line in it", () => {
     render(<TerminalMock lines={HERO_TERMINAL} />);
     const caption = screen.getByText(/A terminal running Qronos CLI/).closest("figcaption");
-    expect(caption).toHaveTextContent("2469 passed");
+    expect(caption).toHaveTextContent("2862 passed");
   });
 
   it("cuts a line that is longer than the mock", () => {

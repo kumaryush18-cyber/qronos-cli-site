@@ -17,6 +17,7 @@ export function StarBorder({
   className,
   duration = 7,
   width = 170,
+  radius = 11,
 }: {
   children: ReactNode;
   className?: string;
@@ -24,6 +25,8 @@ export function StarBorder({
   duration?: number;
   /** Width of the light blob in pixels. */
   width?: number;
+  /** Corner radius, so the light traces the card it actually wraps. */
+  radius?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
@@ -49,17 +52,26 @@ export function StarBorder({
   return (
     <div
       ref={ref}
-      className={cn("relative rounded-[11px] p-px", className)}
+      className={cn("relative isolate overflow-hidden p-px", className)}
       style={
         {
           "--star-path": path,
           "--star-duration": duration,
           "--star-width": `${width}px`,
+          borderRadius: `${radius}px`,
         } as CSSProperties
       }
     >
+      {/*
+       * The light rides UNDER the card, inside the 1px padding ring, and the card
+       * surface covers all of it except that ring. Without the covering surface the
+       * blob is simply painted on top of the card, which is what looked like a
+       * white smear stuck to one edge instead of a light moving around the border.
+       */}
       {path ? <span aria-hidden="true" className="star-light" /> : null}
-      {children}
+      <div className="star-inner relative z-[1] h-full" style={{ borderRadius: `${Math.max(0, radius - 1)}px` }}>
+        {children}
+      </div>
     </div>
   );
 }
