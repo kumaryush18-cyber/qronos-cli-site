@@ -106,8 +106,8 @@ export function Home() {
                 →
               </span>
             </a>
-            <a className="pill-ghost" href={SITE.repo} target="_blank" rel="noreferrer">
-              Star on GitHub
+            <a className="pill-ghost" href="/changelog">
+              See what&rsquo;s new
             </a>
           </div>
 

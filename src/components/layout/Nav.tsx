@@ -55,14 +55,6 @@ export function Nav() {
         </ul>
 
         <div className="ml-auto flex items-center gap-2">
-          <a
-            href={SITE.repo}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="hidden font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink sm:inline"
-          >
-            GitHub
-          </a>
           <CopyButton
             text={SITE.install}
             label="Install"
@@ -96,16 +88,6 @@ export function Nav() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={SITE.repo}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="block rounded-[9px] px-2 py-2.5 font-mono text-[12px] uppercase tracking-[0.14em] text-muted hover:bg-card hover:text-ink"
-              >
-                GitHub
-              </a>
-            </li>
           </ul>
         </div>
       ) : null}

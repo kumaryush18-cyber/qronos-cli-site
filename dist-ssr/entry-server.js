@@ -4205,8 +4205,7 @@ const FOOTER = {
       links: [
         { label: "Features", to: "/#features" },
         { label: "Workflows", to: "/#workflows" },
-        { label: "Changelog", to: "/changelog" },
-        { label: "GitHub", to: "https://github.com/kumaryush18-cyber/qronos-cli" }
+        { label: "Changelog", to: "/changelog" }
       ]
     },
     {
@@ -4221,10 +4220,9 @@ const FOOTER = {
     {
       title: "Project",
       links: [
-        { label: "Licence (MIT)", to: "https://github.com/kumaryush18-cyber/qronos-cli/blob/main/LICENSE" },
-        { label: "Privacy", to: "/docs/privacy" },
-        { label: "Security", to: "https://github.com/kumaryush18-cyber/qronos-cli/security" },
-        { label: "Contributing", to: "https://github.com/kumaryush18-cyber/qronos-cli/blob/main/NOTICE" }
+        { label: "Privacy and licence", to: "/docs/privacy" },
+        { label: "Changelog", to: "/changelog" },
+        { label: "Install", to: "/docs/install" }
       ]
     },
     {
@@ -4397,7 +4395,6 @@ function MotionSwitch() {
 const SITE = {
   wordmark: { lead: "Qronos", trailing: "CLI" },
   url: "https://cli.qronos.me",
-  repo: "https://github.com/kumaryush18-cyber/qronos-cli",
   version: "1.0.35",
   install: "npx qronos-cli",
   description: "An AI coding agent in your terminal. Real tools, real edits, a 10-minute workflow engine, memory that survives the session. Free to start, MIT licensed."
@@ -4473,16 +4470,6 @@ function Nav() {
       ) }, link.label)) }),
       /* @__PURE__ */ jsxs("div", { className: "ml-auto flex items-center gap-2", children: [
         /* @__PURE__ */ jsx(
-          "a",
-          {
-            href: SITE.repo,
-            target: "_blank",
-            rel: "noreferrer noopener",
-            className: "hidden font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink sm:inline",
-            children: "GitHub"
-          }
-        ),
-        /* @__PURE__ */ jsx(
           CopyButton,
           {
             text: SITE.install,
@@ -4505,27 +4492,15 @@ function Nav() {
         )
       ] })
     ] }),
-    open ? /* @__PURE__ */ jsx("div", { id: "mobile-menu", className: "border-t border-line bg-paper px-[22px] py-4 lg:hidden", children: /* @__PURE__ */ jsxs("ul", { className: "flex flex-col gap-1", children: [
-      NAV_LINKS.map((link) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(
-        "a",
-        {
-          href: link.to,
-          onClick: () => setOpen(false),
-          className: "block rounded-[9px] px-2 py-2.5 font-mono text-[12px] uppercase tracking-[0.14em] text-muted hover:bg-card hover:text-ink",
-          children: link.label
-        }
-      ) }, link.label)),
-      /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(
-        "a",
-        {
-          href: SITE.repo,
-          target: "_blank",
-          rel: "noreferrer noopener",
-          className: "block rounded-[9px] px-2 py-2.5 font-mono text-[12px] uppercase tracking-[0.14em] text-muted hover:bg-card hover:text-ink",
-          children: "GitHub"
-        }
-      ) })
-    ] }) }) : null
+    open ? /* @__PURE__ */ jsx("div", { id: "mobile-menu", className: "border-t border-line bg-paper px-[22px] py-4 lg:hidden", children: /* @__PURE__ */ jsx("ul", { className: "flex flex-col gap-1", children: NAV_LINKS.map((link) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(
+      "a",
+      {
+        href: link.to,
+        onClick: () => setOpen(false),
+        className: "block rounded-[9px] px-2 py-2.5 font-mono text-[12px] uppercase tracking-[0.14em] text-muted hover:bg-card hover:text-ink",
+        children: link.label
+      }
+    ) }, link.label)) }) }) : null
   ] });
 }
 const DEFAULT_META = {
@@ -5080,7 +5055,7 @@ function Home() {
             "Read the docs",
             /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "pill-arrow", children: "→" })
           ] }),
-          /* @__PURE__ */ jsx("a", { className: "pill-ghost", href: SITE.repo, target: "_blank", rel: "noreferrer", children: "Star on GitHub" })
+          /* @__PURE__ */ jsx("a", { className: "pill-ghost", href: "/changelog", children: "See what’s new" })
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "install-pill mt-9", children: [
           /* @__PURE__ */ jsx("span", { "aria-hidden": true, className: "install-prompt", children: "❯" }),

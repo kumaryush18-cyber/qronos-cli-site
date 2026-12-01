@@ -3,7 +3,6 @@ export const SITE = {
   name: "Qronos CLI",
   wordmark: { lead: "Qronos", trailing: "CLI" },
   url: "https://cli.qronos.me",
-  repo: "https://github.com/kumaryush18-cyber/qronos-cli",
   npm: "https://www.npmjs.com/package/qronos-cli",
   aiSite: "https://qronos.me",
   version: "1.0.35",

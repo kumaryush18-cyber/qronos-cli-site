@@ -342,7 +342,6 @@ export const FOOTER = {
         { label: "Features", to: "/#features" },
         { label: "Workflows", to: "/#workflows" },
         { label: "Changelog", to: "/changelog" },
-        { label: "GitHub", to: "https://github.com/kumaryush18-cyber/qronos-cli" },
       ],
     },
     {
@@ -357,10 +356,9 @@ export const FOOTER = {
     {
       title: "Project",
       links: [
-        { label: "Licence (MIT)", to: "https://github.com/kumaryush18-cyber/qronos-cli/blob/main/LICENSE" },
-        { label: "Privacy", to: "/docs/privacy" },
-        { label: "Security", to: "https://github.com/kumaryush18-cyber/qronos-cli/security" },
-        { label: "Contributing", to: "https://github.com/kumaryush18-cyber/qronos-cli/blob/main/NOTICE" },
+        { label: "Privacy and licence", to: "/docs/privacy" },
+        { label: "Changelog", to: "/changelog" },
+        { label: "Install", to: "/docs/install" },
       ],
     },
     {
