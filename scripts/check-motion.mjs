@@ -40,8 +40,10 @@ const browser = await chromium.launch();
   });
 
   if (!opts.jsMotion) problems.push("home: js-motion class missing, so no reveal would ever run");
-  if (opts.marqueeAnimation !== "qronos-marquee") problems.push(`home: marquee animation is ${opts.marqueeAnimation}`);
-  if (opts.shimmerAnimation !== "qronos-shimmer") problems.push(`home: wordmark animation is ${opts.shimmerAnimation}`);
+  // The facts strip must NOT scroll: it wraps, so it is never cropped. A stray
+  // animation here would mean a frozen crop came back.
+  if (opts.marqueeAnimation !== "none") problems.push(`home: the facts strip animates (${opts.marqueeAnimation}), so it can be cropped`);
+  if (opts.shimmerAnimation !== "none") problems.push(`home: the wordmark shimmers (${opts.shimmerAnimation}) instead of being plain ink`);
   if (opts.total === 0) problems.push("home: no [data-reveal] elements found");
   // A tall block needs more than a sliver on screen before the observer fires,
   // so this only asserts that the reveal is working at all. Completeness is
@@ -86,21 +88,21 @@ const browser = await chromium.launch();
   const sample = () =>
     page.evaluate(() => {
       const light = document.querySelector(".star-light");
-      return light ? getComputedStyle(light).offsetDistance : "missing";
+      return light ? getComputedStyle(light).rotate : "missing";
     });
   const before = await sample();
   await page.waitForTimeout(1400);
   const after = await sample();
-  if (before === "missing") problems.push("home: the travelling border light is not on the page");
-  else if (before === after) problems.push(`home: the border light did not move in 1.4 s (${before}), so nothing visibly moves`);
+  if (before === "missing") problems.push("home: the border light is not on the page");
+  else if (before === after) problems.push(`home: the border light did not rotate in 1.4 s (${before}), so nothing visibly moves`);
 
-  // The light that walks the terminal border only exists after a measurement.
+  // The sweep must be a rotating cone clipped to the ring, not a blob on a path.
   const star = await page.evaluate(() => {
     const light = document.querySelector(".star-light");
-    return light ? { path: getComputedStyle(light).offsetPath.slice(0, 8), distance: getComputedStyle(light).offsetDistance } : null;
+    return light ? { animation: getComputedStyle(light).animationName } : null;
   });
-  if (!star) problems.push("home: the travelling border light was never drawn");
-  else if (!star.path.startsWith("path(")) problems.push(`home: the border light has no path (${star.path})`);
+  if (!star) problems.push("home: the border light was never drawn");
+  else if (star.animation !== "qronos-star-spin") problems.push(`home: the border light animation is ${star.animation}`);
 
   // And the switch must be able to stop it.
   await page.evaluate(() => {

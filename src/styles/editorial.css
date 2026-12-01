@@ -595,3 +595,10 @@ body {
 .text-\[14\.5px\] { font-size: 1rem; }
 .text-\[15\.5px\] { font-size: 1.0625rem; }
 .text-\[11px\] { font-size: 0.8125rem; }
+
+/* The one italic accent inside a heading: on paper it must use the accent that
+   passes contrast, not the pale tint meant for dark surfaces (that measured
+   2.3:1 on white, and the accessibility check caught it). */
+.serif-accent {
+  color: var(--orange);
+}
