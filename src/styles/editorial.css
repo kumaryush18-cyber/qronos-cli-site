@@ -1,0 +1,597 @@
+/* ------------------------------------------------------------------------- *
+ * The editorial layer.
+ *
+ * Why a separate file: base.css is the dark, product-marketing layer that every
+ * page already depended on. This layer re-skins the same markup with the
+ * editorial language — a warm paper page, a big two-tone serif, white cards with
+ * hairline edges, and one loud accent panel. Keeping it separate means the docs
+ * pages can migrate one at a time instead of in one risky rewrite.
+ *
+ * Rules for this file:
+ *   - no colour literal: every colour is a token, so brand.md stays true;
+ *   - no new motion beyond what base.css already declares, and every animation
+ *     here is stopped by `data-motion="off"` and by reduced motion;
+ *   - nothing is hidden from a screen reader, and no text is under 11px.
+ * ------------------------------------------------------------------------- */
+
+/* --- The page itself ------------------------------------------------------ */
+
+body {
+  background:
+    radial-gradient(120% 70% at 50% -10%, var(--paper-top) 0%, transparent 62%),
+    linear-gradient(180deg, var(--paper-mid) 0%, var(--paper) 42%, var(--paper-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--orange-soft);
+  color: var(--ink);
+}
+
+/* --- Display type: the serif carries the page ---------------------------- */
+
+.display-xxl,
+.display-xl,
+.heading,
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 0.94;
+  text-wrap: balance;
+  text-shadow: none;
+}
+
+.display-xxl {
+  font-size: clamp(2.9rem, 7.4vw, 6.2rem);
+  letter-spacing: -0.028em;
+}
+
+.display-xl {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+}
+
+.heading {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+/* The second line of the hero: the quieter half of the phrase, exactly the way an
+   editorial page sets a two-tone headline. */
+.hero-accent-text {
+  background-image: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--muted);
+  filter: none;
+}
+
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, var(--paper-top) 0%, transparent 100%);
+}
+
+.site-header a,
+.site-header button {
+  font-family: var(--font-sans);
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.wordmark-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--orange-ink);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero-center {
+  padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px);
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-pill);
+  padding: 6px 16px 6px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.hero-pill .pill-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--orange-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+}
+
+/* The mark sits above the badge, lit by a soft ring instead of a neon glow. */
+.hero-mark {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 10px;
+}
+
+.hero-mark::before {
+  inset: 2px;
+  background: conic-gradient(from 120deg, var(--orange-soft), var(--orange-line), var(--orange-soft));
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+.hero-mark img {
+  width: 52px;
+  height: 52px;
+  filter: none;
+}
+
+/* --- The install card: the page's main affordance ------------------------ */
+
+.install-pill {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-pill);
+  padding: 7px 7px 7px 18px;
+  backdrop-filter: none;
+}
+
+.install-prompt {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.install-pill code {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.install-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--orange-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  text-decoration: none;
+  transition: filter var(--dur-hover) ease, transform var(--dur-hover) ease;
+}
+
+.install-go:hover,
+.install-go:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* --- Buttons: one solid, one hairline ------------------------------------ */
+
+.pill-solid {
+  border-radius: 999px;
+  background-image: none;
+  background-color: var(--accent);
+  color: var(--orange-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  box-shadow: var(--shadow-pill);
+}
+
+.pill-solid:hover,
+.pill-solid:focus-visible {
+  background-color: var(--accent);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-pill);
+}
+
+.pill-ghost {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.pill-ghost:hover,
+.pill-ghost:focus-visible {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+/* --- The facts strip ----------------------------------------------------- */
+
+.marquee-chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.marquee-chip .spark-dot {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* --- The showcase: the accent panel that frames the terminal ------------- */
+
+.showcase {
+  position: relative;
+  margin-inline: clamp(8px, 2vw, 24px);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background:
+    radial-gradient(80% 60% at 80% 100%, var(--accent-panel) 0%, transparent 70%),
+    var(--accent);
+  padding: clamp(18px, 3vw, 36px) clamp(14px, 3vw, 36px) clamp(0px, 1vw, 6px);
+  overflow: hidden;
+}
+
+.showcase::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -46%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-panel);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.showcase-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--card-solid);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.showcase-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--orange-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 14px;
+}
+
+/* The terminal inside the panel keeps its own dark surface: a terminal that is
+   not dark is not a terminal. */
+.showcase .terminal-card,
+.showcase .code-panel {
+  border: 0;
+  border-radius: 0;
+}
+
+/* --- Sections: hairline separators, white cards -------------------------- */
+
+.section-pad {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.panel,
+.feature-card,
+.badge-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.feature-card:hover {
+  border-color: var(--line-strong);
+}
+
+.feature-card .spark-dot {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* --- The comparison table ------------------------------------------------ */
+
+.compare-table {
+  border-color: var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- Callouts ------------------------------------------------------------ */
+
+.callout {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper-bottom);
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+/* --- Docs chrome: same paper, same hairlines ----------------------------- */
+
+.doc-body,
+.docs-sidebar,
+.doc-toc {
+  background: transparent;
+  color: var(--ink);
+}
+
+.docs-sidebar a {
+  color: var(--muted);
+}
+
+.docs-sidebar a:hover,
+.docs-sidebar a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.prose-qronos :is(h1, h2, h3) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.code-panel,
+.code-block {
+  border-color: var(--line);
+}
+
+/* --- Motion safety ------------------------------------------------------- */
+
+html[data-motion="off"] .hero-mark::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark::before {
+    animation: none;
+  }
+
+  .install-go,
+  .pill-solid,
+  .pill-ghost {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------------- *
+ * Second pass, after a design read named three problems.
+ *   1. the field behind the hero was still the old violet aurora, which made a
+ *      warm paper page read half-cool;
+ *   2. the logo mark is white, so on paper it was a smudge;
+ *   3. the quieter half of the headline was too light to sit comfortably.
+ * ------------------------------------------------------------------------- */
+
+/* 1. A warm field, and a fainter one: the page gradient does most of the work. */
+.hero-aurora {
+  background:
+    radial-gradient(42% 44% at 26% 22%, var(--orange-soft), transparent 72%),
+    radial-gradient(40% 42% at 74% 16%, var(--peach-soft), transparent 74%),
+    radial-gradient(52% 44% at 54% 58%, var(--peach-mid), transparent 78%);
+  filter: blur(26px);
+  opacity: 0.85;
+}
+
+
+
+.hero-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  opacity: 0.4;
+}
+
+.hero-orbit {
+  border-color: var(--line);
+}
+
+/* 2. The mark sits on an accent plate, the way the wordmark does: a white mark on
+   paper is invisible, a white mark on the brand colour is a logo. */
+.hero-mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 14px;
+}
+
+.hero-mark::before {
+  display: none;
+}
+
+.hero-mark img {
+  width: 56px;
+  height: 56px;
+  padding: 9px;
+  border-radius: 18px;
+  background: var(--accent);
+  box-shadow: var(--shadow-card);
+  object-fit: contain;
+}
+
+/* 3. The quieter half is darker now: still a step below the ink line, never a
+   washed-out grey. */
+.hero-accent-text {
+  color: var(--muted-strong);
+}
+
+/* The header's own button follows the page: accent fill, white label. */
+.site-header .pill-solid,
+.site-header a[class*="bg-orange"] {
+  background-color: var(--accent);
+  color: var(--orange-ink);
+  border-color: transparent;
+}
+
+/* The header's Install control: an accent fill with a white label, never accent
+   text on a pale pink plate (that measured 3.4:1). */
+.site-header a[href="/docs"],
+.site-header button[class*="Install"] {
+  background-color: var(--accent) !important;
+  color: var(--orange-ink) !important;
+  border-color: transparent !important;
+}
+
+/* The header's Install control and the shimmer wordmark, as the light page wants
+   them: a solid accent button, and a wordmark that is simply ink. The shimmer
+   gradient was painted with a transparent fill, which on paper measured 1:1 —
+   invisible text. */
+.nav-install {
+  border: 1px solid transparent;
+  background-color: var(--accent);
+  color: var(--orange-ink);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-install:hover,
+.nav-install:focus-visible {
+  filter: brightness(1.06);
+  color: var(--orange-ink);
+}
+
+.shimmer {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ink);
+  animation: none;
+}
+
+/* The closing call to action: the same accent button as the hero, at a larger
+   size, so the page ends on the one thing it wants a reader to do. */
+.cta-install {
+  border: 1px solid transparent;
+  background-color: var(--accent);
+  color: var(--orange-ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pill);
+}
+
+.cta-install:hover,
+.cta-install:focus-visible {
+  filter: brightness(1.06);
+  color: var(--orange-ink);
+}
+
+/* ------------------------------------------------------------------------- *
+ * Reading size.
+ *
+ * A reader asked for the body text to be bigger. The dark theme was tuned for a
+ * 14–15px measure, which is small on a laptop; the editorial page reads better at
+ * 16–17px, with the smaller labels lifted by one step so the scale stays intact
+ * rather than flattening into one size.
+ * ------------------------------------------------------------------------- */
+
+html {
+  font-size: 17px;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* The hero paragraph and the section intros: the text people actually read. */
+.hero-center p,
+.section-pad p,
+.prose-qronos p,
+.prose-qronos li {
+  font-size: 1rem;
+  line-height: 1.66;
+}
+
+/* Small print goes up one step, but stays clearly below the reading size. */
+.eyebrow-mono,
+.marquee-chip,
+.hero-pill,
+.install-pill code,
+.panel p,
+.feature-card p,
+.site-footer {
+  font-size: 0.875rem;
+}
+
+.eyebrow-mono {
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+}
+
+/* Buttons keep their shape and gain a little height, so the label still fits. */
+.pill-solid,
+.pill-ghost,
+.install-go {
+  font-size: 0.9375rem;
+  min-height: 46px;
+}
+
+.install-pill {
+  padding: 8px 8px 8px 20px;
+}
+
+/* Any utility-class size written for the old scale is nudged up here, once, so the
+   markup does not need a hundred edits. These match the sizes in Home.tsx. */
+.text-\[12\.5px\] { font-size: 0.875rem; }
+.text-\[14\.5px\] { font-size: 1rem; }
+.text-\[15\.5px\] { font-size: 1.0625rem; }
+.text-\[11px\] { font-size: 0.8125rem; }

@@ -17,9 +17,9 @@ export function Nav() {
   const [pathname] = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-xl">
-      <nav aria-label="Main" className="mx-auto flex h-[78px] w-full max-w-[1220px] items-center gap-8 px-[22px] sm:px-7">
-        <Link href="/" className="flex items-baseline gap-2">
+    <header className="site-header">
+      <nav aria-label="Main" className="mx-auto flex h-[76px] w-full max-w-[1220px] items-center gap-8 px-[22px] sm:px-7">
+        <Link href="/" className="flex items-center gap-2.5">
           {/*
             The wordmark is two spans with a flex gap, so the DOM text is
             "QronosCLI". The space inside is for screen readers only: it makes
@@ -27,7 +27,10 @@ export function Nav() {
             lets us drop the aria-label, which said something the visible text
             did not contain.
           */}
-          <span className="shimmer text-[19px] font-extrabold tracking-[-0.05em]">
+          <span className="wordmark-mark" aria-hidden>
+            <img src="/logo/qronos-mark.png" alt="" width={30} height={30} className="h-[26px] w-[26px] object-contain" />
+          </span>
+          <span className="wordmark">
             Qronos
             <span className="sr-only"> </span>
           </span>
@@ -63,7 +66,7 @@ export function Nav() {
           <CopyButton
             text={SITE.install}
             label="Install"
-            className="min-h-11 border-orange-line bg-orange-soft px-3 text-orange hover:text-orange-pale"
+            className="nav-install min-h-11 px-3"
             live={false}
           />
           <button

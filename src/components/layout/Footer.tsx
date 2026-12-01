@@ -9,7 +9,7 @@ const EXTERNAL = /^https?:\/\//;
 /** Four link columns and one honest legal line. */
 export function Footer() {
   return (
-    <footer className="border-t border-line py-14">
+    <footer className="site-footer py-14">
       <Shell>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
           <div className="flex flex-col gap-3">

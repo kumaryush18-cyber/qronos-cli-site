@@ -71,7 +71,7 @@ export const MARQUEE: readonly string[] = [
   "/export",
   "workflows",
   "187 working verbs",
-  "MIT",
+  "no telemetry by default",
 ];
 
 /** Three numbers a reader can check, and what each one means. */

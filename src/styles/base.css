@@ -703,3 +703,371 @@ html[data-motion="off"] .marquee-track {
   font-size: 12.5px;
   color: var(--muted);
 }
+
+/* ------------------------------------------------------------------------- *
+ * Hero field: the part a visitor looks at first, so it gets the most care.
+ *
+ * Three layers behind the words, from back to front:
+ *   1. an aurora wash: two soft radial gradients that drift very slowly;
+ *   2. a dot grid, masked so it fades before it reaches the edges;
+ *   3. the orbit rings, which already existed.
+ * All three are decoration: aria-hidden, and stopped by the motion switch.
+ * ------------------------------------------------------------------------- */
+
+.hero-aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 130%;
+  background:
+    radial-gradient(38% 42% at 28% 26%, rgba(126, 96, 255, 0.28), transparent 70%),
+    radial-gradient(34% 38% at 72% 18%, rgba(66, 214, 255, 0.22), transparent 72%),
+    radial-gradient(46% 40% at 52% 60%, rgba(120, 92, 255, 0.14), transparent 76%);
+  filter: blur(18px);
+  opacity: 0.9;
+  animation: qronos-aurora 22s ease-in-out infinite alternate;
+  will-change: translate, opacity;
+}
+
+@keyframes qronos-aurora {
+  from {
+    translate: -2.5% 0.5%;
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    translate: 2.5% -1.5%;
+    opacity: 0.82;
+  }
+}
+
+/* A dot grid, faded at the edges by a mask: it gives the field a floor without
+   drawing a visible box. */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(220, 226, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(62% 58% at 50% 34%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 34%, black 0%, transparent 78%);
+  opacity: 0.5;
+}
+
+/* The mark, sitting in its own ring of light. */
+.hero-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: -6px;
+}
+
+.hero-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 140deg,
+    rgba(126, 96, 255, 0) 0deg,
+    rgba(126, 96, 255, 0.55) 90deg,
+    rgba(66, 214, 255, 0.5) 190deg,
+    rgba(126, 96, 255, 0) 320deg
+  );
+  filter: blur(9px);
+  opacity: 0.7;
+  animation: qronos-mark-spin 16s linear infinite;
+}
+
+.hero-mark img {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 26px rgba(12, 14, 30, 0.65));
+}
+
+@keyframes qronos-mark-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* A soft halo behind the headline, so the display type sits on light rather than
+   on a flat panel. */
+.display-xxl {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 60px rgba(90, 70, 220, 0.22);
+}
+
+/* The primary button: a violet lift, a lighter top edge, and an arrow that steps
+   forward on hover. It is the one thing on the page that should look clickable. */
+.pill-solid {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, var(--orange), var(--orange-deep, var(--orange)));
+  box-shadow: 0 10px 30px -12px rgba(126, 96, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 160ms ease, box-shadow 200ms ease, filter 160ms ease;
+}
+
+.pill-solid:hover,
+.pill-solid:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 40px -14px rgba(126, 96, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.pill-arrow {
+  display: inline-block;
+  transition: translate 180ms ease;
+}
+
+.pill-solid:hover .pill-arrow,
+.pill-solid:focus-visible .pill-arrow {
+  translate: 3px 0;
+}
+
+/* The ghost button answers the primary: same height, a hairline that catches the
+   same light on hover. */
+.pill-ghost {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+}
+
+.pill-ghost:hover,
+.pill-ghost:focus-visible {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+/* The install line as a glass pill: a prompt, the command, and the copy button on
+   the right. It is the second thing a reader needs, so it gets real weight. */
+.install-pill {
+  display: flex;
+  width: 100%;
+  max-width: 460px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 50px -30px rgba(0, 0, 0, 0.9);
+  padding: 8px 10px 8px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.install-prompt {
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* The marquee fades at both ends, so chips do not pop in and out at the edge. */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* Motion switch and reduced motion: everything above stops, and the field is
+   still lit — it just stops moving. */
+html[data-motion="off"] .hero-aurora,
+html[data-motion="off"] .hero-mark::before {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora,
+  .hero-mark::before,
+  .marquee-track {
+    animation: none;
+  }
+
+  .pill-solid,
+  .pill-ghost,
+  .pill-arrow {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------------- *
+ * Hero: the second pass, after a design read named three problems.
+ *   1. the pill row was cropped at both ends, so the fade is wider now;
+ *   2. the second headline line was washed-out grey, so it carries the brand
+ *      gradient instead — the key phrase must be the brightest thing, not the
+ *      dimmest;
+ *   3. the fine print sat near the contrast floor, so it is one step brighter
+ *      and one step larger.
+ * ------------------------------------------------------------------------- */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 84%, transparent 100%);
+}
+
+.marquee-chip {
+  color: #a9b0c6;
+}
+
+/* The key phrase, in the brand's own light: violet at the start of the line,
+   cyan at the end. Brighter than the line above it, never dimmer. */
+.hero-accent-text {
+  background-image: linear-gradient(96deg, #b9a6ff 0%, #8fb4ff 45%, #6fe3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* A gradient cannot carry a text-shadow, so the lift comes from a drop shadow
+     on the whole line instead. */
+  filter: drop-shadow(0 20px 44px rgba(112, 96, 255, 0.28));
+}
+
+/* Fine print: brighter, and a little larger, because it is still reading text. */
+.eyebrow-mono {
+  font-size: 11.5px;
+  color: #9ba3ba;
+}
+
+.hero-pill {
+  color: #b3b9cd;
+}
+
+/* The mark: a softer glow that does not touch the badge below it. */
+.hero-mark {
+  margin-bottom: 6px;
+}
+
+.hero-mark::before {
+  inset: 8px;
+  filter: blur(13px);
+  opacity: 0.55;
+}
+
+.hero-mark img {
+  width: 54px;
+  height: 54px;
+}
+
+/* The facts row, as a wrapped row instead of a scrolling strip.
+ *
+ * A marquee can only be cropped, and a crop of a still frame is what a reader
+ * called "cut pills". Wrapping keeps every chip whole at every width, and the
+ * row no longer needs motion to be complete. */
+.marquee {
+  overflow: visible;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.marquee-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  animation: none;
+  translate: none;
+  padding-block: 4px;
+}
+
+.marquee-chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: #b9c0d4;
+}
+
+/* Ten chips at a 1060px measure break into two even rows (5 + 5) instead of a
+   full row and a two-chip orphan. */
+.marquee-track {
+  max-width: 1060px;
+  margin-inline: auto;
+  row-gap: 8px;
+}
+
+/* ------------------------------------------------------------------------- *
+ * The border light, rebuilt so it can actually be seen.
+ *
+ * What was wrong: the old light was a 170px blurred blob riding a measured
+ * `offset-path`, and the opaque card above it covered everything except the 1px
+ * ring. It animated, but what reached the eye was a faint smudge on one edge —
+ * which reads as "not moving".
+ *
+ * What it is now: one rotating conic sweep, clipped to the ring by a mask, so a
+ * bright head with a long fading tail travels the whole border in one lap. No JS
+ * measurement, no path string, no per-card resize observer, and it works in every
+ * browser that can mask (all of them).
+ *
+ * The ring mask is the standard two-layer trick: paint the padding box, punch out
+ * the content box, and what is left is a ring exactly as thick as the padding.
+ * ------------------------------------------------------------------------- */
+
+.star-light {
+  position: absolute;
+  inset: -50%;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  offset-path: none;
+  offset-distance: 0%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0) 210deg,
+    rgba(190, 214, 255, 0.28) 280deg,
+    rgba(255, 255, 255, 0.72) 330deg,
+    #ffffff 352deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  filter: none;
+  animation: qronos-star-spin calc(var(--star-duration, 7) * 1s) linear infinite;
+}
+
+@keyframes qronos-star-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/*
+ * How the light stays on the edge: the sweep fills the whole box, and the card
+ * above it (`.star-inner`) covers the middle. The wrapper's 1px padding is what
+ * is left visible, so the ring is exactly one pixel thick at any size.
+ *
+ * A two-layer mask would be tidier, but it renders nothing in practice (measured:
+ * two frames of a card's border were byte-identical), so the covering card does
+ * the work instead — the same thing the first working version did.
+ */
+.star-border-ring > .star-light {
+  inset: -12%;
+}
+
+/* Bright enough to read on a near-black card, soft enough not to look like a
+   runway line. The head is pure white; the tail fades to nothing. */
+.star-border-ring > .star-light {
+  opacity: 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0) 190deg,
+    rgba(170, 200, 255, 0.35) 275deg,
+    rgba(226, 238, 255, 0.85) 330deg,
+    #ffffff 353deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+}
+
+html[data-motion="off"] .star-light {
+  animation: none;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reduced motion still gets light on the border, just a still one: the geometry
+     stays, the movement does not. */
+  .star-light {
+    animation: none;
+  }
+}

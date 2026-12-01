@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -29,33 +29,14 @@ export function StarBorder({
   radius?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [path, setPath] = useState("");
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const measure = () => {
-      const { offsetWidth, offsetHeight } = element;
-      if (offsetWidth > 0 && offsetHeight > 0) {
-        setPath(`path('M 0 0 H ${offsetWidth} V ${offsetHeight} H 0 V 0')`);
-      }
-    };
-
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div
       ref={ref}
-      className={cn("relative isolate overflow-hidden p-px", className)}
+      className={cn("star-border-ring relative isolate overflow-hidden p-px", className)}
       style={
         {
-          "--star-path": path,
           "--star-duration": duration,
           "--star-width": `${width}px`,
           borderRadius: `${radius}px`,
@@ -68,7 +49,9 @@ export function StarBorder({
        * blob is simply painted on top of the card, which is what looked like a
        * white smear stuck to one edge instead of a light moving around the border.
        */}
-      {path ? <span aria-hidden="true" className="star-light" /> : null}
+      {/* Always rendered: the sweep needs no measurement, so a card that has not
+          been measured yet still shows light instead of nothing. */}
+      <span aria-hidden="true" className="star-light" />
       <div className="star-inner relative z-[1] h-full" style={{ borderRadius: `${Math.max(0, radius - 1)}px` }}>
         {children}
       </div>

@@ -4,28 +4,46 @@
  * new colour, it is added here first, with its contrast note.
  */
 :root {
-  /* Surfaces */
-  --paper: #07070a;
-  --card: #0e0e12;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  /* Surfaces — a warm paper page, the way an editorial page reads on screen.
+     The gradient tokens are the page's own light: peach at the top, cream at the
+     bottom. Every surface below is white, so a card always reads as a card. */
+  --paper: #fdf6f1;
+  --paper-top: #fdeef0;
+  --paper-mid: #fdf3ec;
+  --paper-bottom: #fbf6ee;
+  --card: #ffffff;
+  --card-solid: #ffffff;
+  --panel-top: rgba(255, 255, 255, 0.86);
+  --line: rgba(24, 16, 20, 0.12);
+  --line-strong: rgba(24, 16, 20, 0.2);
+  --shadow-card: 0 1px 2px rgba(28, 18, 22, 0.05), 0 18px 40px -28px rgba(28, 18, 22, 0.35);
+  /* Warm field tints, so the editorial layer needs no colour literal of its own. */
+  --peach-soft: rgba(255, 179, 138, 0.5);
+  --peach-mid: rgba(255, 206, 170, 0.42);
+  --grid-dot: rgba(60, 32, 24, 0.14);
+  --shadow-pill: 0 1px 2px rgba(28, 18, 22, 0.06), 0 10px 30px -18px rgba(28, 18, 22, 0.4);
 
   /* Text */
-  --ink: #f7f8fc; /* 18.9:1 on paper */
-  --muted: #b4b4c2; /*  9.6:1 on paper */
+  --ink: #14100f; /* 14.8:1 on paper */
+  --muted: #6b6266; /*  5.9:1 on paper */
+  --muted-strong: #4a4145; /*  8.6:1 on paper: the quieter half of a headline */
 
-  /* Brand */
-  --orange: #ff6b00; /*  7.1:1 on paper */
-  --orange-pale: #ffcd82; /* 13.7:1 on paper */
-  --orange-soft: rgba(255, 107, 0, 0.12);
-  --orange-line: rgba(255, 107, 0, 0.34);
-  --orange-glow: rgba(255, 107, 0, 0.22); /* the only glow: primary button hover */
+  /* Brand — one warm accent, used for the badge, the primary button and the
+     showcase panel. Nothing else on the page is allowed to be this loud. */
+  --orange: #c8371c; /*  4.9:1 on paper · 5.2:1 white-on-accent */
+  --orange-ink: #ffffff; /* text on the accent */
+  --orange-pale: #ff7a52;
+  --orange-soft: rgba(200, 55, 28, 0.08);
+  --orange-line: rgba(200, 55, 28, 0.3);
+  --orange-glow: rgba(200, 55, 28, 0.18);
+  --accent: #c8371c;
+  --accent-panel: #a82c13;
 
   /* State. A stopped agent is amber, never red. */
-  --ok: #2ee676;    /* 12.2:1 on paper */
-  --fail: #ff5f6d;  /*  6.8:1 on paper */
-  --stop: #ffcd82;  /* 13.7:1 on paper */
-  --info: #78b4ff;  /* 10.4:1 on paper — a replay is blue, not green */
+  --ok: #10794a;    /* 5.3:1 on paper */
+  --fail: #b3261e;  /* 5.9:1 on paper */
+  --stop: #8a5a00;  /* 5.5:1 on paper */
+  --info: #1d5fa8;  /* 5.4:1 on paper — a replay is blue, not green */
 
   /* Motion — two animations, see brand.md §5 */
   --shimmer-period: 3000ms;
@@ -35,9 +53,16 @@
 
   /* Shape — matched to the Qronos AI landing page, which is the family this
      site belongs to: generous radii, soft panels, hairline borders. */
-  --radius-card: 18px;
-  --radius-panel: 22px;
-  --radius-button: 11px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-button: 10px;
+
+  /* Type: an editorial serif for display, a neutral sans for UI, a mono for
+     labels. The serif is self-hosted (fontsource, SIL OFL), so a page load never
+     waits on a font CDN. */
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Family accents, borrowed from the Qronos AI surface: a violet orbit line and
      a cyan status spark. Used only as 1px lines and a 6px dot, never as a fill,
@@ -73,11 +98,11 @@
   --color-stop: var(--stop);
   --color-info: var(--info);
 
-  --font-sans: "Plus Jakarta Sans", "Jakarta Fallback", system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Mono Fallback", ui-monospace, SFMono-Regular, monospace;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 
-  --radius-card: 14px;
-  --radius-panel: 18px;
-  --radius-button: 9px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-button: 10px;
 }

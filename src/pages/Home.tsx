@@ -67,20 +67,30 @@ export function Home() {
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           {/* No orange circle here any more: the orbits carry the field, and a warm
               blob behind a centred headline only fought the text. */}
+          <div className="hero-aurora" />
+          <div className="hero-grid" />
           <div className="hero-orbit hero-orbit--one hidden lg:block" />
           <div className="hero-orbit hero-orbit--two hidden lg:block" />
           <div className="hero-orbit hero-orbit--three hidden xl:block" />
         </div>
 
         <div className="measure hero-center">
+          {/* The mark, from the Qronos AI workspace: a ring of light behind it, so it
+              sits in the field instead of floating on it. */}
+          <div className="hero-mark">
+            <img src="/logo/qronos-mark.png" alt="Qronos" width={72} height={72} decoding="async" />
+          </div>
+
+          {/* The badge carries the release and the one thing that changed, the way
+              an issue line carries its number. */}
           <div className="hero-pill">
-            <span className="spark-dot" aria-hidden />
-            <span>MIT licensed · Node 22.19+ · v{SITE.version}</span>
+            <span className="pill-badge">v{SITE.version}</span>
+            <span>New: the free models arrive through our own gateway</span>
           </div>
 
           <h1 className="display-xxl mt-7 max-w-4xl text-ink">
             <span className="block">A terminal that thinks </span>
-            <span className="block gradient-text">in workflows.</span>
+            <span className="block hero-accent-text">in workflows.</span>
           </h1>
 
           <p className="eyebrow-mono mt-4">Reads files · runs your shell · edits in place</p>
@@ -89,29 +99,44 @@ export function Home() {
             {HERO.sub}
           </p>
 
-          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-9 flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
             <a className="pill-solid" href="/docs">
-              Read the docs <span aria-hidden>→</span>
+              Read the docs
+              <span aria-hidden className="pill-arrow">
+                →
+              </span>
             </a>
             <a className="pill-ghost" href={SITE.repo} target="_blank" rel="noreferrer">
               Star on GitHub
             </a>
           </div>
 
-          <div className="mt-8 flex w-full max-w-[430px] items-center gap-2 rounded-full border border-line bg-card px-4 py-2">
-            <span aria-hidden className="font-mono text-[12px] text-orange">$</span>
-            <code className="font-mono text-[12.5px] text-ink">{SITE.install}</code>
-            <CopyButton text={SITE.install} className="ml-auto border-transparent px-2 py-1" live={false} />
+          <div className="install-pill mt-9">
+            <span aria-hidden className="install-prompt">
+              ❯
+            </span>
+            <code className="font-mono">{SITE.install}</code>
+            <CopyButton text={SITE.install} className="border-transparent px-2 py-1" live={false} />
+            <a className="install-go" href="/docs">
+              Install
+              <span aria-hidden>→</span>
+            </a>
           </div>
-          <p className="mt-2 font-mono text-[11px] text-muted">{HERO.installNote}</p>
+          <p className="mt-3 text-[12.5px] text-muted">
+            <b className="font-semibold text-ink">187 verbs</b> · 2 862 tests · ten minutes for one
+            workflow run · <span className="font-mono text-[11.5px]">{HERO.installNote}</span>
+          </p>
         </div>
 
-        {/* The AI page closes its hero with a marquee; here it carries the facts. */}
+        {/* The AI page closes its hero with a scrolling strip. A strip that scrolls
+            has to be cropped at both ends, and a frozen crop reads as a bug — so
+            here the same facts wrap into a centred row that never clips, and the
+            row is complete without depending on an animation. */}
         <div className="measure">
           <div className="marquee pb-14">
             <div className="marquee-track">
-              {[...MARQUEE, ...MARQUEE].map((item, index) => (
-                <span key={`${item}-${index}`} className="marquee-chip">
+              {MARQUEE.map((item) => (
+                <span key={item} className="marquee-chip">
                   <span className="spark-dot" aria-hidden />
                   {item}
                 </span>
@@ -188,10 +213,17 @@ export function Home() {
             </p>
           </div>
 
-          <div className="mt-12">
-            <StarBorder className="w-full" duration={9} width={160}>
+          {/* The accent panel that frames the terminal, the way the reference page
+              frames its product shot: one loud surface, then the product itself in
+              a white card. */}
+          <div className="showcase mt-14">
+            <div className="showcase-label">
+              <span aria-hidden>◍</span>
+              Live session · hashline edit · LSP on write
+            </div>
+            <div className="showcase-inner">
               <TerminalMock lines={HERO_TERMINAL} className="w-full" />
-            </StarBorder>
+            </div>
           </div>
 
           <div className="badge-card mt-6">
@@ -342,7 +374,7 @@ export function Home() {
             <CopyButton
               text={SITE.install}
               label="Install Qronos CLI"
-              className="border-orange-line bg-orange-soft px-6 py-3.5 text-[13px] font-extrabold text-orange hover:text-orange-pale"
+              className="cta-install px-6 py-3.5 text-[13px] font-semibold"
               live={false}
             />
             <Button href="/docs" variant="ghost">

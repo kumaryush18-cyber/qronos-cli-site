@@ -22,7 +22,7 @@ describe("StarBorder", () => {
     expect(getByText("inside")).toBeInTheDocument();
   });
 
-  it("draws the light once it knows the size of the box", () => {
+  it("draws the light without measuring anything", () => {
     const restore = withBox(320, 200);
     const { container } = render(
       <StarBorder duration={5} width={120}>
@@ -32,11 +32,13 @@ describe("StarBorder", () => {
     restore();
 
     const wrapper = container.firstElementChild as HTMLElement;
-    // The path is real pixels, because offset-path cannot guess them.
-    expect(wrapper.style.getPropertyValue("--star-path")).toContain("M 0 0 H 320 V 200 H 0 V 0");
+    // The sweep is a rotating cone clipped to the ring, so it needs no path and no
+    // size: a card that is not measured yet still shows light.
     expect(wrapper.style.getPropertyValue("--star-duration")).toBe("5");
-    expect(wrapper.style.getPropertyValue("--star-width")).toBe("120px");
     expect(wrapper.querySelector(".star-light")).not.toBeNull();
+    // The ring is what keeps the cone on the 1px edge; without it the light is a
+    // disc painted over the card.
+    expect(wrapper.className).toContain("star-border-ring");
   });
 
   it("says nothing to a screen reader", () => {

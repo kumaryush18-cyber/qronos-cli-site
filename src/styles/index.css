@@ -1,5 +1,9 @@
-/* Order matters: Tailwind first, then the design tokens, then the base layer. */
+/* Order matters: Tailwind first, the self-hosted display serif next, then the
+   design tokens, the base layer, and the editorial layer that re-skins the page. */
 @import "tailwindcss";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./editorial.css";
